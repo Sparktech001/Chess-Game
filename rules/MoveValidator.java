@@ -117,12 +117,12 @@ public class MoveValidator {
                         }
                         break;
                     case BISHOP:
-                        if(ar == ac && pathCleatForAttack(board, row, col, targetRow, targetCol)){
+                        if(ar == ac && pathClearForAttack(board, row, col, targetRow, targetCol)){
                             return true;
                         }
                         break;
                     case ROOK:
-                        if((dr ==0 || dc == 0) && pathCleatForAttack(board, row, col, targetRow, targetCol)){
+                        if((dr ==0 || dc == 0) && pathClearForAttack(board, row, col, targetRow, targetCol)){
                             return true;
                         }
                         break;
@@ -158,6 +158,6 @@ public class MoveValidator {
                 }
             }
         }
-        rerturn null;
+        return null;
     }
 }
