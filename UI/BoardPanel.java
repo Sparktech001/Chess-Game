@@ -11,7 +11,7 @@ import java.util.function.BiConsumer;
 public class BoardPanel extends JFrame {
     private JButton[][] squares = new JButton[8][8];
     private Board board;
-    Private BiConsumer<Integer, Integer> clickHandler;
+    private BiConsumer<Integer, Integer> clickHandler;
     private Set<Position> legalMoves = new HashSet<>();
     private Position selectedPosition;
 
@@ -26,7 +26,7 @@ public class BoardPanel extends JFrame {
                 final int c = col;
                 
                 JButton button = new JButton();
-                button.setFont(new Font("Serif". Font.PLAIN, 38));
+                button.setFont(new Font("Serif", Font.PLAIN, 38));
                 button.setOpaque(true);
                 button.setBackground(
                     (row + col) % 2 == 0 ? new java.awt.Color(240, 217, 181) : new java.awt.Color(240, 217, 181)
@@ -56,6 +56,7 @@ public class BoardPanel extends JFrame {
         for(int row = 0; row < 8; row++){
             for (int col = 0; col < 8; col++){
                 JButton button = squares[row][col];
+                Piece piece = board.getPiece(row, col);
                 //Reset default square apperance
                 java.awt.Color baseBg = (row + col ) % 2 == 0 ? new java.awt.Color(240, 217, 181) : new java.awt.Color(240, 217, 181);
                 button.setBackground(baseBg);
@@ -77,6 +78,7 @@ public class BoardPanel extends JFrame {
                         button.setBorder(
                             BorderFactory.createLineBorder(java.awt.Color.GREEN, 4));
                     
+                    }
                 }
             }
         }

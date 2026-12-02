@@ -16,7 +16,7 @@ public class Board {
         }
     }
     public Piece getPiece(int row, int col){
-        return isInside(row, col) ? board[row][col];
+        return isInside(row, col) ? board[row][col] : null;
     }
     public Piece setPiece(int row, int col, Piece piece){
         if (!isInside(row, col)) throw new IndexOutOfBoundsException("Square Outside Board");
@@ -50,10 +50,10 @@ public class Board {
             PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
         };
         for (int col = 0; col < 8; col++){
-            setPiece(0, col, new Piece(backRow[col], Color.BLACK);
-            setPiece(1, col, new Piece(backRow[col], Color.BLACK);
-            setPiece(6, col, new Piece(backRow[col], Color.WHITE);
-            setPiece(7, col, new Piece(backRow[col], Color.WHITE);
+            setPiece(0, col, new Piece(backRow[col], Color.BLACK));
+            setPiece(1, col, new Piece(PieceType.PAWN, Color.BLACK));
+            setPiece(6, col, new Piece(PieceType.PAWN, Color.WHITE));
+            setPiece(7, col, new Piece(backRow[col], Color.WHITE));
         }
     }
 }

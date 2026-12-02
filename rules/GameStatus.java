@@ -5,7 +5,7 @@ import model.*;
 public class GameStatus {
     private final MoveValidator validator = new MoveValidator();
 
-    public String getStatus(Gamestate game){
+    public String getStatus(GameState game){
         Board board = game.getBoard();
         Color turn = game.getCurrentTurn();
 

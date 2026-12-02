@@ -3,7 +3,6 @@ package rules;
 import model.*;
 
 import java.util.ArrayList;
-import java.util.Arraylist;
 import java.util.List;
 
 public class MoveValidator {
@@ -36,7 +35,7 @@ public class MoveValidator {
         if(target != null && target.getType() == PieceType.KING){
             return false;
         }
-        if(!generator.isValidPattern(moving, from, to, board)) != null && target.getType() == PieceType.KING){
+        if(!generator.isValidPattern(moving, from, to, board)) {
             return false;
         }
         if(moving.getType() != PieceType.KNIGHT && moving.getType() != PieceType.PAWN && !generator.isPathClear(from, to, board)){
@@ -70,26 +69,26 @@ public class MoveValidator {
         }
         return moves;
     }
-    public boolean isCheck(Board board, Color color){
+    public boolean isInCheck(Board board, Color color){
         Position King = findKing(board, color);
-        if(king ==null){
+        if(King ==null){
             return true;
         }
         Color attacker = color == Color.WHITE ? Color.BLACK : Color.WHITE;
-        return isSquareAttacked(board, king.getRow(), king.getCol(), attacker);
+        return isSquareAttacked(board, King.getRow(), King.getCol(), attacker);
     }
 
     public boolean isCheckmate(Board board, Color color){
-        return isIncheck(board, color) && getLegalMoves(board, color).isEmpty();
+        return isInCheck(board, color) && getLegalMoves(board, color).isEmpty();
     }
     public boolean isStalemate(Board board, Color color){
-        return !isInCHeck(board, color) && getLegalMoves(board, color).isEmpty();
+        return !isInCheck(board, color) && getLegalMoves(board, color).isEmpty();
     }
     //Attack detection is deliberately separate from ordinary move validation: 
     //pawn attack diagonally even when the diagonal square is empty
 
     public boolean isSquareAttacked(Board board, int targetRow, int targetCol, Color attacker ){
-        for (int row =0; row < 8; col++){
+        for (int row =0; row < 8; row++){
             for(int col =0; col < 8; col++){
                 Piece piece = board.getPiece(row, col);
                 if(piece ==null || piece.getColor() != attacker){
@@ -99,7 +98,7 @@ public class MoveValidator {
                 int dc = targetCol - col;
                 int ar = Math.abs(dr);
                 int ac = Math.abs(dc);
-                switch (piece,getType()) {
+                switch (piece.getType()) {
                     case PAWN:
                         int direction = attacker == Color.   WHITE ? -1 : 1;
                         if (dr == direction && ac ==1) {
@@ -133,7 +132,7 @@ public class MoveValidator {
         }
         return false;
     }
-    private boolean pathCpathCleatForAttack(Board board, int fr, int fc, int tr, int tc){
+    private boolean pathClearForAttack(Board board, int fr, int fc, int tr, int tc){
         int rowStep = Integer.compare(tr, fr);
         int colStep = Integer.compare(tc, fc);
         int row = fr + rowStep;

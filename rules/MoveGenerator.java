@@ -3,7 +3,7 @@ package rules;
 import model.*;
 
 public class MoveGenerator {
-    public boolean isVlaidPattern(Piece piece, Position from, Position to, Board board){
+    public boolean isValidPattern(Piece piece, Position from, Position to, Board board){
         int rowDiff = to.getRow() - from.getRow();
         int colDiff = to.getCol() - from.getCol();
 

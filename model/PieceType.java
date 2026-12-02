@@ -1,6 +1,6 @@
 package model;
 
-public class PieceType {
+public enum PieceType {
     PAWN,
     ROOK,
     KNIGHT,
